@@ -1,0 +1,769 @@
+{
+  "name": "TEST FINAL",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Formulário de contratação",
+        "formDescription": "Realize a aplicação no formulário abaixo, e aguarde o nosso contato.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nome Completo:",
+              "placeholder": "Digite o seu nome",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "Cidade:",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Recife"
+                  },
+                  {
+                    "option": "Belo Jardim"
+                  },
+                  {
+                    "option": "Olinda"
+                  },
+                  {
+                    "option": "Camaragibe"
+                  },
+                  {
+                    "option": "Caruaru"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": " Nivel  Urgência:",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Baixo"
+                  },
+                  {
+                    "option": "Medio"
+                  },
+                  {
+                    "option": "Auto"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Telefone:",
+              "fieldType": "number",
+              "placeholder": "Digite seu telefone",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Assunto:",
+              "placeholder": "Digite o que você deseja"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -464,
+        432
+      ],
+      "id": "a4cccb80-6157-4e18-87f9-317efef0571d",
+      "name": "Formulario",
+      "webhookId": "3a577e10-19b3-4168-bd2c-771976db4e97"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ST6yzOxPPFdtar8YLFccHpbezCOPU6eTH9MYs8fGW7Q",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ST6yzOxPPFdtar8YLFccHpbezCOPU6eTH9MYs8fGW7Q/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nome": "={{ $('Formulario').item.json['Nome Completo:'] }}",
+            "Email": "={{ $('Formulario').item.json.Email }}",
+            "Data Cadastro": "={{ $now.format('dd/MM/yyyy') }}",
+            "Cidade": "={{ $json['Cidade:'] }}",
+            "Urgencia": "={{ $json[' Nivel  Urgência:'] }}",
+            "Telefone": "={{ $json['Telefone:'] }}",
+            "Assunto": "={{ $json['Assunto:'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Nome",
+              "displayName": "Nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Cidade",
+              "displayName": "Cidade",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Urgencia",
+              "displayName": "Urgencia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Data Cadastro",
+              "displayName": "Data Cadastro",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Telefone",
+              "displayName": "Telefone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Assunto",
+              "displayName": "Assunto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -176,
+        432
+      ],
+      "id": "ded39344-3399-4511-a496-cda6933245d9",
+      "name": "Cadastrar Usuarios",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KxXUP9fJqDyywbvA",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        1104
+      ],
+      "id": "bc0af03c-63c7-4f82-ae5c-f8c463eb9fab",
+      "name": "União de fluxos"
+    },
+    {
+      "parameters": {
+        "operation": "getTimeBetweenDates",
+        "units": [
+          "minute"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dateTime",
+      "typeVersion": 2,
+      "position": [
+        1184,
+        -256
+      ],
+      "id": "ad7af925-80b6-431e-b9a6-1742b5ceae3b",
+      "name": "Date & Time"
+    },
+    {
+      "parameters": {
+        "content": "##Primeira parte\n** Capturar dados dos leads (nome, email e cidade) e integrá-los a \numa planilha no Google Sheets em seguida Distribui os leads automaticamente entre os membros da equipe \ncomercial atravez do Gmail, utilizando critérios como localização (ex: cidade).",
+        "height": 992,
+        "width": 1168,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -528,
+        -16
+      ],
+      "typeVersion": 1,
+      "id": "2653b11e-8016-48f4-9bba-a34517f7fa17",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "##Segunda parte\n**Automatiza o follow-up com o lead, enviando mensagens via \nGmail com um intervalo de tempo predefinido de 5 minutos.",
+        "height": 336,
+        "width": 912,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1152,
+        -400
+      ],
+      "typeVersion": 1,
+      "id": "a4d8b4cd-a138-4417-b092-90e0f089645f",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "height": 304,
+        "width": 880,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1072,
+        960
+      ],
+      "typeVersion": 1,
+      "id": "5d12547a-11f0-4432-9343-e95d1ff14171",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Cadastrar Usuarios').item.json.Email }}",
+        "subject": "=Olá, {{ $('Formulario').item.json['Nome Completo:'] }}",
+        "emailType": "text",
+        "message": "=Olá, {{ $('Formulario').item.json['Nome Completo:'] }} tudo bem?\nMe chamo AEG Assistente Virtual, e estou aqui para ajudar você nesse primeiro contato com a nossa agência.\n\nVi que você acabou de se cadastrar, e quero agradecer pelo interesse! A equipe da AEG está pronta para entender sua necessidade e apresentar as melhores soluções para você.\n\nEnquanto isso, se quiser acelerar o processo, você pode responder este e-mail contando um pouco sobre o que você precisa no momento.\n\nSeja muito bem-vindo(a)! 🚀\nEquipe AEG",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1616,
+        -256
+      ],
+      "id": "f03deaaf-aa3a-4161-9135-f83d24bde420",
+      "name": "e-mail automático para o lead",
+      "webhookId": "5c5909de-cd06-4c03-97b2-9599ccc1c09c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "abSEic1rZnQdTVms",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1392,
+        -256
+      ],
+      "id": "c3d7acd4-5fe2-48be-b44b-be61a5c25ccd",
+      "name": "Aguarde 5min",
+      "webhookId": "e100c485-31ed-4a6f-a9b0-3e65e71f7981"
+    },
+    {
+      "parameters": {
+        "sendTo": "perluizhenrique@gmail.com",
+        "subject": "=Atualização para {{ $('Formulario').item.json['Cidade:'] }}",
+        "emailType": "text",
+        "message": "=Olá. novo Lead na cidade de {{ $('Formulario').item.json['Cidade:'] }}\n\nNivel de urgencia:\n{{ $json.Urgencia }}\n\nNome do Lead:\n{{ $('Formulario').item.json['Nome Completo:'] }}\n\nEmail:\n{{ $('Formulario').item.json.Email }}\n\nCidade:\n{{ $('Formulario').item.json['Cidade:'] }}\n\nTelefone:\n{{ $json.Telefone }}\n\nAssunto:\n{{ $('Formulario').item.json['Assunto:'] }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        400,
+        224
+      ],
+      "id": "0a94e178-7aac-4143-8ac0-10074855ae50",
+      "name": "Gestor Email Belo Jardim",
+      "webhookId": "5c5909de-cd06-4c03-97b2-9599ccc1c09c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "abSEic1rZnQdTVms",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "perluizhenrique@gmail.com",
+        "subject": "=Atualização para {{ $('Formulario').item.json['Cidade:'] }}",
+        "emailType": "text",
+        "message": "=Olá. novo Lead na cidade de {{ $('Formulario').item.json['Cidade:'] }}\n\nNivel de urgencia:\n{{ $json.Urgencia }}\n\nNome do Lead:\n{{ $('Formulario').item.json['Nome Completo:'] }}\n\nEmail:\n{{ $('Formulario').item.json.Email }}\n\nCidade:\n{{ $('Formulario').item.json['Cidade:'] }}\n\nTelefone:\n{{ $json.Telefone }}\n\nAssunto:\n{{ $('Formulario').item.json['Assunto:'] }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        400,
+        432
+      ],
+      "id": "01a54e62-9f97-4467-8d50-ba29d0713a57",
+      "name": "Gestor email Olinda",
+      "webhookId": "5c5909de-cd06-4c03-97b2-9599ccc1c09c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "abSEic1rZnQdTVms",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "perluizhenrique@gmail.com",
+        "subject": "=Atualização para {{ $('Formulario').item.json['Cidade:'] }}",
+        "emailType": "text",
+        "message": "=Olá. novo Lead na cidade de {{ $('Formulario').item.json['Cidade:'] }}\n\nNivel de urgencia:\n{{ $json.Urgencia }}\n\nNome do Lead:\n{{ $('Formulario').item.json['Nome Completo:'] }}\n\nEmail:\n{{ $('Formulario').item.json.Email }}\n\nCidade:\n{{ $('Formulario').item.json['Cidade:'] }}\n\nTelefone:\n{{ $json.Telefone }}\n\nAssunto:\n{{ $('Formulario').item.json['Assunto:'] }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        400,
+        624
+      ],
+      "id": "89b03e33-ea09-48c7-aa75-00f8ca7d0b7e",
+      "name": "Gestor email Camaragibe",
+      "webhookId": "5c5909de-cd06-4c03-97b2-9599ccc1c09c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qSzZBancvd8diFaL",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "perluizhenrique@gmail.com",
+        "subject": "=Atualização para {{ $('Formulario').item.json['Cidade:'] }}",
+        "emailType": "text",
+        "message": "=Olá. novo Lead na cidade de {{ $('Formulario').item.json['Cidade:'] }}\n\nNivel de urgencia:\n{{ $json.Urgencia }}\n\nNome do Lead:\n{{ $('Formulario').item.json['Nome Completo:'] }}\n\nEmail:\n{{ $('Formulario').item.json.Email }}\n\nCidade:\n{{ $('Formulario').item.json['Cidade:'] }}\n\nTelefone:\n{{ $json.Telefone }}\n\nAssunto:\n{{ $('Formulario').item.json['Assunto:'] }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        400,
+        816
+      ],
+      "id": "fc9056e3-2d8d-4ca6-8443-540067d563c8",
+      "name": "Gestor email Caruaru",
+      "webhookId": "5c5909de-cd06-4c03-97b2-9599ccc1c09c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qSzZBancvd8diFaL",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "perluizhenrique@gmail.com",
+        "subject": "=atualização para {{ $('Formulario').item.json['Cidade:'] }}",
+        "emailType": "text",
+        "message": "=Olá. novo Lead na cidade de {{ $('Formulario').item.json['Cidade:'] }}\nNivel de urgencia:\n{{ $json.Urgencia }}\nNome do Lead:\n{{ $('Formulario').item.json['Nome Completo:'] }}\nEmail:\n{{ $('Formulario').item.json.Email }}\nCidade:\n{{ $('Formulario').item.json['Cidade:'] }}\nTelefone:\n{{ $json.Telefone }}\n\nAssunto:\n{{ $('Formulario').item.json['Assunto:'] }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        400,
+        32
+      ],
+      "id": "6b2fae5a-8d8d-47cb-b55e-52f929791a7c",
+      "name": "Gestor email Recife",
+      "webhookId": "5c5909de-cd06-4c03-97b2-9599ccc1c09c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "abSEic1rZnQdTVms",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Cidade }}",
+                    "rightValue": "Recife",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "5414f5ff-b9f3-4394-af93-cdc3ac824c6b"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Recife"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "76f8ef93-dbf4-4ebd-8b90-328b02f8dad3",
+                    "leftValue": "={{ $json.Cidade }}",
+                    "rightValue": "Belo Jardim",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Belo Jardim"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ebbad88b-4868-4b2d-88a8-8c6b28f9cc0d",
+                    "leftValue": "={{ $json.Cidade }}",
+                    "rightValue": "Olinda",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Olinda"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "2f418778-fb4c-48e5-bdc6-4d3318e6f973",
+                    "leftValue": "={{ $json.Cidade }}",
+                    "rightValue": "Camaragibe",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Camaragibe"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ff68b924-9d89-4240-b390-926bd947d94d",
+                    "leftValue": "={{ $json.Cidade }}",
+                    "rightValue": "Caruaru",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Caruaru"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        64,
+        384
+      ],
+      "id": "777cf290-845a-496e-bafe-30ae2a3f5310",
+      "name": "Distribuição de Leads"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Formulario": {
+      "main": [
+        [
+          {
+            "node": "Cadastrar Usuarios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cadastrar Usuarios": {
+      "main": [
+        [
+          {
+            "node": "Distribuição de Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "União de fluxos": {
+      "main": [
+        []
+      ]
+    },
+    "Date & Time": {
+      "main": [
+        [
+          {
+            "node": "Aguarde 5min",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aguarde 5min": {
+      "main": [
+        [
+          {
+            "node": "e-mail automático para o lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gestor Email Belo Jardim": {
+      "main": [
+        [
+          {
+            "node": "União de fluxos",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Date & Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gestor email Olinda": {
+      "main": [
+        [
+          {
+            "node": "União de fluxos",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Date & Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gestor email Camaragibe": {
+      "main": [
+        [
+          {
+            "node": "União de fluxos",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Date & Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gestor email Caruaru": {
+      "main": [
+        [
+          {
+            "node": "União de fluxos",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Date & Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gestor email Recife": {
+      "main": [
+        [
+          {
+            "node": "União de fluxos",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Date & Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Distribuição de Leads": {
+      "main": [
+        [
+          {
+            "node": "Gestor email Recife",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gestor Email Belo Jardim",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gestor email Olinda",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gestor email Camaragibe",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gestor email Caruaru",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "740b0739-8f13-4525-a2f4-f76ee154cbd7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7742795166c39417622e353919db507ef711fa06a5eb2e871d884330c27f078c"
+  },
+  "id": "6WAfmJRZsXUReedE",
+  "tags": []
+}
